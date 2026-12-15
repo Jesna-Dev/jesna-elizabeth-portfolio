@@ -1,14 +1,11 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Orbit } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { BEHANCE_PROJECTS, FEATURED_PROJECTS, ShowcaseProject } from '@/data/projects';
 import { SOCIAL_LINKS } from '@/data/social';
 import Magnetic from './Magnetic';
-import ZeroGravityWork from './ZeroGravityWork';
-import FloatingTeaser from './FloatingTeaser';
+import WorkCloud from './WorkCloud';
 import { Reveal, SectionHeading } from './motion';
 
 const BEHANCE_PROFILE =
@@ -25,61 +22,24 @@ function projectLink(project: ShowcaseProject) {
 }
 
 export default function SelectedWork() {
-  const [showAll, setShowAll] = useState(false);
-  // The overlay is only portalled in after the first open, so server and client markup match.
-  const [opened, setOpened] = useState(false);
-  const closeAll = useCallback(() => setShowAll(false), []);
-
   return (
-    <section id="work" className="w-full py-32 bg-neutral-950 overflow-hidden">
-      {/* Section Header */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
-          <SectionHeading eyebrow="// Selected Work" lines={['Selected Work']} />
-          <Reveal delay={0.2} className="max-w-md">
-            <p className="text-sm md:text-base text-neutral-400 font-light">
-              A collection of digital products, interfaces, and expressive web experiences designed to solve meaningful human problems.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-
-      {/* Opens every project floating in zero gravity */}
-      <div className="relative max-w-7xl mx-auto h-[460px] sm:h-[520px] px-6 flex flex-col items-center justify-center gap-4 text-center">
-        <FloatingTeaser projects={PROJECTS} />
-        <p className="relative z-30 text-sm text-neutral-400 font-light max-w-md">
-          {PROJECTS.length} projects, floating free. Grab them, throw them, open any one.
-        </p>
-        <div className="relative z-30">
-        <Magnetic>
-          <button
-            type="button"
-            onClick={() => {
-              setOpened(true);
-              setShowAll(true);
-            }}
-            data-cursor="ALL WORK"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-white text-black font-semibold text-base hover:bg-neutral-200 transition-colors shadow-xl group"
-          >
-            <Orbit className="w-5 h-5 group-hover:rotate-180 transition-transform duration-700" />
-            <span>View All Work</span>
-          </button>
-        </Magnetic>
-        </div>
-      </div>
-
-      {opened &&
-        createPortal(
-          <AnimatePresence>
-            {showAll && (
-              <ZeroGravityWork projects={PROJECTS} linkFor={projectLink} onClose={closeAll} />
-            )}
-          </AnimatePresence>,
-          document.body,
-        )}
+    <section id="work" className="w-full py-20 md:py-24 bg-neutral-950 overflow-hidden">
+      {/* Headline in a 3D globe of project images */}
+      <WorkCloud projects={PROJECTS} linkFor={projectLink}>
+        <SectionHeading
+          eyebrow="// Selected Work"
+          lines={['Selected', 'Work']}
+          className="text-[9vw] sm:text-[6.5vw] md:text-[4.5rem] !leading-[0.9] drop-shadow-[0_8px_40px_rgba(0,0,0,0.8)]"
+        />
+        <Reveal delay={0.3} className="mt-5 max-w-xs">
+          <p className="text-sm text-neutral-300 font-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            Digital products, interfaces and web experiences designed to solve meaningful human problems.
+          </p>
+        </Reveal>
+      </WorkCloud>
 
       {/* Full Archive Link */}
-      <div className="mt-12 px-6 flex flex-col items-center gap-4 text-center">
+      <div className="mt-8 px-6 flex flex-col items-center gap-4 text-center">
         <p className="text-sm text-neutral-400 font-light max-w-md">
           More case studies, explorations, and visual work live on Behance.
         </p>

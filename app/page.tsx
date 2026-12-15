@@ -26,8 +26,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Marquee />
-      <Introduction />
       <SelectedWork />
+      <Introduction />
       <Playground />
       <Experience />
       <Process />
