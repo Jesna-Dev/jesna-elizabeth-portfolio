@@ -18,29 +18,20 @@ export interface ExperienceItem {
 const EXPERIENCES: ExperienceItem[] = [
   {
     company: 'Fegno Technologies',
-    role: 'UX UI Designer',
+    role: 'UI/UX Designer',
     location: 'Kochi, Kerala',
     period: 'Jan 2026 — Present',
     description:
-      'Designed modern interfaces for websites and applications while creating engaging digital visuals for marketing and branding. Collaborated with clients to deliver clean, intuitive, and user-focused design solutions.',
-    isCurrent: true,
-  },
-  {
-    company: 'Freelance',
-    role: 'UX UI Designer',
-    location: 'Kochi, Kerala',
-    period: 'Jan 2025 — Present',
-    description:
-      'Created modern design themes for websites, apps, and marketing materials. Designed digital graphics and promotional visuals for client campaigns while closely collaborating with clients to deliver clean, user-focused UI designs.',
+      "Design wireframes, prototypes and high-fidelity UI for websites, web apps and CRM dashboards. Create marketing and branding visuals aligned with each client's brand, and update website content and service pages through admin CMS platforms.",
     isCurrent: true,
   },
   {
     company: 'Tower Ideas',
-    role: 'Product Designer',
+    role: 'UI/UX Designer',
     location: 'Dubai, UAE',
     period: 'May 2024 — Dec 2024',
     description:
-      'Created intuitive web and app interfaces with modern design systems. Collaborated with teams to produce user-focused layouts and interactive prototypes. Improved usability by refining flows based on client feedback.',
+      'Created web and mobile app interfaces using design systems and interactive prototypes. Improved user flows and usability based on client feedback, and collaborated with developers to ensure designs were implemented accurately.',
   },
   {
     company: 'Global Invisions',
@@ -48,15 +39,15 @@ const EXPERIENCES: ExperienceItem[] = [
     location: 'Kochi, Kerala',
     period: 'Jun 2023 — Mar 2024',
     description:
-      'Developed the "Leaders of Change" mobile application to engage UAE volunteers in sustainability initiatives through training and interactive activities. Collaborated with the team to deliver a high-quality, seamless product experience.',
+      'Developed the "Leaders of Change" mobile application for UAE volunteers using React Native. Built reusable, responsive UI components alongside designers and backend developers.',
   },
   {
     company: 'Navalt',
-    role: 'UI UX Designer',
+    role: 'Frontend Developer',
     location: 'Kochi, Kerala',
     period: 'Aug 2020 — Jun 2023',
     description:
-      'Developed and designed multiple web applications for a Vessel Analytics Platform used across the marine industry. Built solutions that improved vessel performance monitoring and provided actionable operational insights.',
+      'Developed the frontend of a marine Vessel Analytics Platform using HTML, CSS, JavaScript and React. Built responsive dashboards and data visualizations for vessel performance monitoring, and designed user flows that turned complex operational data into clear insights.',
   },
 ];
 
@@ -76,7 +67,7 @@ export default function Experience() {
           </div>
           <div className="max-w-md space-y-6">
             <p className="text-neutral-400 text-sm md:text-base font-light">
-              UI/UX & Product Designer with 5+ years of experience designing intuitive web and mobile experiences. Skilled in user research, wireframing, prototyping, design systems, responsive design, and frontend development.
+              UI/UX Designer with 5+ years of combined experience in design and frontend development: nearly 2 years in user-centered UI/UX design and 3+ years as a Frontend Developer. Skilled in user research, wireframing, prototyping, design systems, usability testing and responsive design.
             </p>
 
             <Magnetic>
