@@ -1,146 +1,271 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { PLAYGROUND_ITEMS, PlaygroundItem } from '@/data/projects';
 import { GITHUB_LINK } from '@/data/social';
-import { ArrowUpRight, Sparkles, Terminal } from 'lucide-react';
-import Magnetic from './Magnetic';
-import { Reveal, SectionHeading, Spotlight } from './motion';
+import { Reveal } from './motion';
+
+/**
+ * Playground as a framed bento stage: tiles morph between a series of layouts,
+ * like a self-playing showreel. Each scene places tiles on a 12 × 6 grid; a
+ * tile present in consecutive scenes glides and resizes into its new spot.
+ */
+
+const SCENE_MS = 3600;
+const RED = '#F12020';
+
+type TileKind = { item: number } | { special: 'stat' | 'quote' };
+// [column start, column end, row start, row end] on a 12 × 6 grid (lines 1–13, 1–7).
+type Area = [number, number, number, number];
+type Placement = { tile: TileKind; area: Area };
+
+const SCENES: Placement[][] = [
+  [
+    { tile: { item: 0 }, area: [1, 5, 1, 7] },
+    { tile: { item: 1 }, area: [5, 9, 1, 7] },
+    { tile: { item: 2 }, area: [9, 13, 1, 4] },
+    { tile: { item: 3 }, area: [9, 13, 4, 7] },
+  ],
+  [
+    { tile: { item: 2 }, area: [1, 13, 1, 3] },
+    { tile: { special: 'quote' }, area: [1, 13, 3, 7] },
+  ],
+  [{ tile: { item: 3 }, area: [1, 13, 1, 7] }],
+  [
+    { tile: { special: 'stat' }, area: [1, 6, 1, 3] },
+    { tile: { item: 4 }, area: [1, 6, 3, 7] },
+    { tile: { item: 5 }, area: [6, 10, 1, 7] },
+    { tile: { item: 6 }, area: [10, 13, 1, 7] },
+  ],
+  [
+    { tile: { item: 5 }, area: [1, 5, 1, 7] },
+    { tile: { special: 'stat' }, area: [5, 9, 1, 7] },
+    { tile: { item: 6 }, area: [9, 13, 1, 7] },
+  ],
+];
+
+const tileId = (t: TileKind) => ('item' in t ? PLAYGROUND_ITEMS[t.item].id : t.special);
+const SPRING = { type: 'spring', stiffness: 70, damping: 18, mass: 1 } as const;
 
 export default function Playground() {
+  const [scene, setScene] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setTimeout(() => setScene((s) => (s + 1) % SCENES.length), SCENE_MS);
+    return () => clearTimeout(timer);
+  }, [scene, paused]);
+
   return (
-    <section id="playground" className="w-full py-32 px-6 md:px-12 bg-neutral-950 border-t border-white/10">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHeading eyebrow="// Experimental Motion & Code" lines={['Playground']} />
-          <Reveal delay={0.2} className="max-w-md">
-            <p className="text-sm md:text-base text-neutral-400 font-light">
-              Small experiments, prototypes, spatial soundscapes, and interactive concepts built out of pure curiosity.
+    <section id="playground" className="w-full py-24 md:py-32 px-4 md:px-12 bg-neutral-950 border-t border-white/10">
+      <Reveal className="max-w-7xl mx-auto">
+        <div
+          className="relative rounded-[1.75rem] md:rounded-[2.5rem] bg-black border border-white/10 p-3 md:p-5 flex flex-col gap-3 md:gap-5 h-[620px] md:h-[min(88vh,760px)]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          {/* Stage header */}
+          <div className="flex items-center justify-between gap-4 px-1">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white text-black px-4 py-2 text-xs font-mono font-semibold uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: RED }} />
+              Playground
+            </span>
+            <div className="flex items-center gap-4">
+              <span className="hidden sm:inline text-[11px] font-mono text-neutral-500 tabular-nums">
+                {String(scene + 1).padStart(2, '0')} / {String(SCENES.length).padStart(2, '0')}
+              </span>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Playground scenes">
+                {SCENES.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === scene}
+                    aria-label={`Show scene ${i + 1}`}
+                    onClick={() => setScene(i)}
+                    className="relative h-1.5 w-6 md:w-9 rounded-full bg-white/15 overflow-hidden"
+                  >
+                    {i === scene && (
+                      <motion.span
+                        key={`${scene}-${paused}`}
+                        className="absolute inset-y-0 left-0 bg-white rounded-full"
+                        initial={{ width: paused ? '100%' : '0%' }}
+                        animate={{ width: '100%' }}
+                        transition={{ duration: paused ? 0 : SCENE_MS / 1000, ease: 'linear' }}
+                      />
+                    )}
+                    {i < scene && <span className="absolute inset-0 bg-white/50 rounded-full" />}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bento stage */}
+          <LayoutGroup>
+            <div className="relative flex-1 min-h-0 grid grid-cols-12 grid-rows-6 gap-2 md:gap-4">
+              <AnimatePresence mode="popLayout">
+                {SCENES[scene].map(({ tile, area }) => {
+                  const id = tileId(tile);
+                  const wide = area[1] - area[0] >= 6;
+                  const tall = area[3] - area[2] >= 4;
+                  return (
+                    <motion.div
+                      key={id}
+                      layoutId={id}
+                      layout
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.92 }}
+                      transition={SPRING}
+                      style={{ gridColumn: `${area[0]} / ${area[1]}`, gridRow: `${area[2]} / ${area[3]}`, borderRadius: 24 }}
+                      className="relative overflow-hidden min-w-0 min-h-0"
+                    >
+                      {'item' in tile ? (
+                        <ItemTile item={PLAYGROUND_ITEMS[tile.item]} big={wide && tall} wide={wide} />
+                      ) : tile.special === 'stat' ? (
+                        <StatTile />
+                      ) : (
+                        <QuoteTile />
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+          </LayoutGroup>
+
+          {/* Stage footer */}
+          <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-8 px-1">
+            <h2 className="text-2xl md:text-3xl font-light tracking-tight text-white shrink-0">Playground</h2>
+            <p className="text-[11px] md:text-xs text-neutral-400 font-light leading-relaxed max-w-xl md:flex-1">
+              Small experiments, prototypes and live builds made out of pure curiosity. Hover to pause, tap a tile to visit it.
             </p>
-          </Reveal>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PLAYGROUND_ITEMS.map((item, idx) => (
-            <Reveal key={item.id} delay={(idx % 3) * 0.1}>
-              <PlaygroundCard item={item} />
-            </Reveal>
-          ))}
-        </div>
-
-        {/* GitHub link, matching the Behance link under Selected Work */}
-        <div className="mt-20 flex flex-col items-center gap-4 text-center">
-          <p className="text-sm text-neutral-400 font-light max-w-md">
-            More experiments, side projects, and code live on GitHub.
-          </p>
-          <Magnetic>
             <a
               href={GITHUB_LINK.href}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="VIEW GITHUB ↗"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-colors shadow-xl group"
+              className="group self-start md:self-auto inline-flex items-center shrink-0"
             >
-              <span>View More Projects on GitHub</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <span className="rounded-full bg-white text-black text-xs font-semibold px-5 py-3 group-hover:bg-neutral-200 transition-colors">
+                More on GitHub
+              </span>
+              <span className="-ml-1 w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:rotate-[-45deg] transition-transform duration-300">
+                <ArrowDownRight className="w-4 h-4" />
+              </span>
             </a>
-          </Magnetic>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
 
-function PlaygroundCard({ item }: { item: PlaygroundItem }) {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setMousePos({ x: x * 0.15, y: y * 0.15 });
-  };
-
+/** One experiment: an accent-lit gradient panel with its details. */
+function ItemTile({ item, big, wide }: { item: PlaygroundItem; big: boolean; wide: boolean }) {
+  const Wrapper = item.link ? 'a' : 'div';
   return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => {
-        setIsHovered(false);
-        setMousePos({ x: 0, y: 0 });
-      }}
-      data-cursor={item.link ? 'VISIT ↗' : 'DRAG ↔'}
-      className="group relative rounded-2xl border border-white/10 bg-neutral-900/60 p-6 flex flex-col justify-between h-[340px] overflow-hidden hover:border-white/30 hover:-translate-y-1 transition-all duration-300 shadow-xl"
+    <Wrapper
+      {...(item.link
+        ? { href: item.link, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'VISIT ↗' }
+        : {})}
+      className="group absolute inset-0 block bg-neutral-900"
     >
-      <Spotlight color={`${item.accentColor}2e`} />
-      {/* Whole card links out when the experiment has a live URL */}
-      {item.link && (
-        <a
-          href={item.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${item.title} in a new tab`}
-          className="absolute inset-0 z-20"
-        />
-      )}
-
-      {/* Background Interactive Ambient Motion */}
-      <motion.div
-        animate={{
-          x: item.interactionType === 'shift' && isHovered ? mousePos.x * 2 : 0,
-          y: item.interactionType === 'shift' && isHovered ? mousePos.y * 2 : 0,
-          rotate: item.interactionType === 'rotate' && isHovered ? 12 : 0,
-          scale: item.interactionType === 'zoom' && isHovered ? 1.15 : 1,
+      {/* Generated visual: layered accent glows on a dark panel */}
+      <div
+        aria-hidden
+        className="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+        style={{
+          background: `radial-gradient(60% 70% at 75% 20%, ${item.accentColor}cc, transparent 70%),
+                       radial-gradient(50% 60% at 15% 90%, ${item.accentColor}66, transparent 70%),
+                       linear-gradient(160deg, #1a1a1a, #0a0a0a)`,
         }}
-        transition={{ type: 'spring', stiffness: 120, damping: 15 }}
-        className="absolute inset-0 p-6 flex items-center justify-center pointer-events-none opacity-40 group-hover:opacity-80 transition-opacity"
+      />
+      <div aria-hidden className="absolute inset-0 subtle-noise opacity-60" />
+      <span
+        aria-hidden
+        className="absolute -right-3 -bottom-8 font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] select-none"
+        style={{ fontSize: big ? '16rem' : wide ? '9rem' : '7rem' }}
       >
-        <div
-          className="w-44 h-44 rounded-full blur-2xl opacity-50"
-          style={{ backgroundColor: item.accentColor }}
-        />
-        <div className="absolute inset-0 flex items-center justify-center font-mono text-xs text-neutral-500">
-          <Terminal className="w-16 h-16 text-white/10 group-hover:text-white/20 transition-colors" />
+        {item.number}
+      </span>
+
+      <motion.div layout="position" className="relative h-full flex flex-col justify-between p-3 md:p-6">
+        <div className="flex items-start justify-between gap-2">
+          <span className="rounded-full bg-black/40 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[9px] md:text-[10px] font-mono uppercase tracking-widest text-white/90 truncate">
+            {item.category}
+          </span>
+          {item.link ? (
+            <span className="shrink-0 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white text-black flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+              <ArrowUpRight className="w-4 h-4" />
+            </span>
+          ) : (
+            item.status && (
+              <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-black px-2.5 py-1 text-[9px] md:text-[10px] font-mono uppercase tracking-widest">
+                <span className="w-1.5 h-1.5 rounded-full bg-black animate-pulse" />
+                {item.status}
+              </span>
+            )
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <h3
+            className={`font-bold tracking-tight text-white leading-[0.95] ${
+              big ? 'text-4xl md:text-7xl' : 'text-base md:text-2xl'
+            }`}
+          >
+            {item.title}
+          </h3>
+          {(big || wide) && (
+            <p className="hidden sm:block max-w-md text-xs md:text-sm text-white/70 font-light leading-relaxed">
+              {item.description}
+            </p>
+          )}
         </div>
       </motion.div>
+    </Wrapper>
+  );
+}
 
-      {/* Card Header */}
-      <div className="flex justify-between items-start z-10">
-        <span className="text-xs font-mono text-neutral-500">{item.number}</span>
-        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-          <Sparkles className="w-3 h-3 text-amber-400" />
-          {item.category}
-        </span>
-      </div>
+/** Solid brand-red stat tile, like the reference's accent panel. */
+function StatTile() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-between p-3 md:p-6 text-black" style={{ backgroundColor: RED }}>
+      <motion.p layout="position" className="text-4xl md:text-7xl font-bold tracking-tighter leading-none">
+        +{PLAYGROUND_ITEMS.length}
+      </motion.p>
+      <motion.p layout="position" className="text-xs md:text-base font-medium leading-snug max-w-[14rem]">
+        Experiments shipped, from curiosity to production code.
+      </motion.p>
+    </div>
+  );
+}
 
-      {/* Card Content */}
-      <div className="z-10 space-y-2">
-        <h3 className="text-2xl font-bold tracking-tight text-white group-hover:translate-x-2 transition-transform">
-          {item.title}
-        </h3>
-        <p className="text-xs text-neutral-400 font-light leading-relaxed">
-          {item.description}
-        </p>
-      </div>
+const QUOTE = 'Built out of pure curiosity, shipped with care.';
 
-      {/* Bottom Footer */}
-      <div className="z-10 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-neutral-500 uppercase tracking-widest">
-        <span>Interaction: {item.interactionType}</span>
-        {item.status && !item.link ? (
-          <span className="inline-flex items-center gap-2 text-amber-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-            {item.status}
-          </span>
-        ) : (
-          <span className="text-white group-hover:text-[#F12020] transition-colors">
-            {item.link ? 'Visit Site ↗' : 'View Demo ↗'}
-          </span>
-        )}
-      </div>
-    </motion.div>
+/** Light tile where a statement types itself in. */
+function QuoteTile() {
+  return (
+    <div className="absolute inset-0 bg-[#e8e8e8] flex items-center justify-center p-6">
+      <p className="text-2xl sm:text-4xl md:text-6xl font-light tracking-tight text-black text-center max-w-4xl leading-tight">
+        {QUOTE.split('').map((ch, i) => (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 + i * 0.035, duration: 0.01 }}
+          >
+            {ch}
+          </motion.span>
+        ))}
+      </p>
+    </div>
   );
 }
