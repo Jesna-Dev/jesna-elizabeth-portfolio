@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { MapPin, Calendar, Download } from 'lucide-react';
 import Magnetic from './Magnetic';
+import { Reveal, SectionHeading, Spotlight, spotlightHandlers } from './motion';
 import { RESUME_URL } from '@/data/social';
 
 export interface ExperienceItem {
@@ -52,20 +53,18 @@ const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export default function Experience() {
+  // The timeline line fills in as the list scrolls past.
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 60%'] });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
   return (
     <section id="experience" className="w-full py-32 px-6 md:px-12 bg-neutral-950 border-t border-white/10">
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 block mb-3">
-              // Career Trajectory
-            </span>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white uppercase">
-              Employment <br className="hidden sm:block" /> Experience
-            </h2>
-          </div>
-          <div className="max-w-md space-y-6">
+          <SectionHeading eyebrow="// Career Trajectory" lines={['Employment', 'Experience']} />
+          <Reveal delay={0.2} className="max-w-md space-y-6">
             <p className="text-neutral-400 text-sm md:text-base font-light">
               UI/UX Designer with 5+ years of combined experience in design and frontend development: nearly 2 years in user-centered UI/UX design and 3+ years as a Frontend Developer. Skilled in user research, wireframing, prototyping, design systems, usability testing and responsive design.
             </p>
@@ -80,20 +79,38 @@ export default function Experience() {
                 <span>Download Resume</span>
               </a>
             </Magnetic>
-          </div>
+          </Reveal>
         </div>
 
         {/* Experience List */}
-        <div className="space-y-6">
+        <div ref={listRef} className="relative space-y-6 pl-6 md:pl-10">
+          {/* Timeline track and its scroll-driven fill */}
+          <div aria-hidden className="absolute left-0 top-2 bottom-2 w-px bg-white/10">
+            <motion.div
+              style={{ scaleY: lineScale }}
+              className="absolute inset-0 origin-top bg-gradient-to-b from-[#F12020] via-[#FF5C5C] to-white/40"
+            />
+          </div>
+
           {EXPERIENCES.map((exp, idx) => (
             <motion.div
               key={`${exp.company}-${exp.period}`}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group p-8 rounded-2xl bg-neutral-900/40 border border-white/10 hover:border-white/30 hover:bg-neutral-900/70 transition-all duration-300 relative overflow-hidden"
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              {...spotlightHandlers}
+              className="group p-8 rounded-2xl bg-neutral-900/40 border border-white/10 hover:border-white/30 hover:bg-neutral-900/70 transition-all duration-300 relative"
             >
+              {/* Timeline node */}
+              <span
+                aria-hidden
+                className="absolute top-9 -left-6 md:-left-10 -translate-x-1/2 w-3 h-3 rounded-full border-2 border-neutral-950 bg-neutral-600 group-hover:bg-[#F12020] group-hover:scale-125 transition-all duration-300"
+                style={exp.isCurrent ? { backgroundColor: '#F12020', boxShadow: '0 0 0 4px rgba(241,32,32,0.2)' } : undefined}
+              />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden">
+                <Spotlight />
+              </div>
               {/* Active Pill Badge for Current Roles */}
               {exp.isCurrent && (
                 <div className="absolute top-6 right-6 flex items-center gap-2 px-3 py-1 rounded-full bg-[#F12020]/10 border border-[#F12020]/30 text-[#F12020] text-xs font-mono">
@@ -102,7 +119,7 @@ export default function Experience() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Left Period & Location */}
                 <div className="lg:col-span-4 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">

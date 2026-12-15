@@ -1,38 +1,65 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { SKILLS, SkillItem } from '@/data/projects';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SectionHeading } from './motion';
+
+// Dragging only on mouse/trackpad, so the words never block scrolling on touch screens.
+const finePointer = {
+  subscribe: (cb: () => void) => {
+    const mq = window.matchMedia('(pointer: fine)');
+    mq.addEventListener('change', cb);
+    return () => mq.removeEventListener('change', cb);
+  },
+  get: () => window.matchMedia('(pointer: fine)').matches,
+  server: () => false,
+};
 
 export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState<SkillItem | null>(null);
+  const canDrag = useSyncExternalStore(finePointer.subscribe, finePointer.get, finePointer.server);
 
   return (
     <section className="w-full py-32 px-6 md:px-12 bg-neutral-950 border-t border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 block mb-3">
-            // Toolkit & Capabilities
-          </span>
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white uppercase">
-            Tools & Skills
-          </h2>
+        <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <SectionHeading eyebrow="// Toolkit & Capabilities" lines={['Tools & Skills']} />
+          {canDrag && (
+            <span className="text-xs font-mono text-neutral-600">Zero gravity: drag a word and let go</span>
+          )}
         </div>
 
         {/* Interactive Typography Wall */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          {SKILLS.map((skill) => (
-            <button
+          {SKILLS.map((skill, i) => (
+            <motion.button
               key={skill.name}
+              type="button"
               onMouseEnter={() => setHoveredSkill(skill)}
               onMouseLeave={() => setHoveredSkill(null)}
-              className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-500 hover:text-white transition-colors duration-200 focus:outline-none"
+              onFocus={() => setHoveredSkill(skill)}
+              onBlur={() => setHoveredSkill(null)}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.05 }}
+              drag={canDrag}
+              dragSnapToOrigin
+              dragElastic={0.6}
+              whileDrag={{ scale: 1.1, rotate: -4, zIndex: 10 }}
+              data-cursor={canDrag ? 'DRAG' : undefined}
+              className="relative text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-500 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:text-white cursor-grab active:cursor-grabbing"
             >
-              <span className="hover:scale-105 inline-block transition-transform">
+              <motion.span
+                className="inline-block"
+                animate={{ y: [0, -6 - (i % 3) * 2, 0], rotate: [0, i % 2 ? 1.2 : -1.2, 0] }}
+                transition={{ duration: 4 + (i % 4), repeat: Infinity, ease: 'easeInOut', delay: (i % 5) * 0.3 }}
+              >
                 {skill.name}
-              </span>
+              </motion.span>
               <span className="ml-6 text-neutral-800 font-normal">/</span>
-            </button>
+            </motion.button>
           ))}
         </div>
 

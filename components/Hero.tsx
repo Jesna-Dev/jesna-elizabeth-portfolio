@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { EMAIL, SOCIAL_LINKS, isExternalSocial } from '@/data/social';
 
 const RED = '#F12020';
@@ -68,13 +68,21 @@ export default function Hero() {
   }, []);
   const word = WORDS[wordIndex];
 
+  // Scroll parallax: the portrait sinks slower than the page and the content fades out.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#0D0D0F] select-none">
+    <section ref={sectionRef} className="relative min-h-screen w-full overflow-hidden bg-[#0D0D0F] select-none">
       {/* Portrait, faded into the page on its left edge (bottom edge on phones) */}
       <motion.div
         initial={{ opacity: 0, scale: 1.05 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.6, ease: 'easeOut' }}
+        style={{ y: portraitY }}
         className="pointer-events-none absolute inset-0 md:left-auto md:w-[58%] [mask-image:linear-gradient(to_bottom,black_45%,transparent_90%)] md:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
       >
         <Image
@@ -89,7 +97,10 @@ export default function Hero() {
 
       <h1 className="sr-only">Jesna Elizabeth Jolly — UI/UX Designer, Vibe Coder & Creative Technologist</h1>
 
-      <div className="relative z-10 min-h-screen max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-8 flex flex-col">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 min-h-screen max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-8 flex flex-col"
+      >
         <div className="flex-1 flex items-end md:items-center gap-10">
           {/* Left column: call to action and contact details */}
           <motion.div
@@ -205,7 +216,7 @@ export default function Hero() {
             </span>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

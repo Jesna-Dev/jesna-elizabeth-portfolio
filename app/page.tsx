@@ -11,6 +11,7 @@ import Skills from '@/components/Skills';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FortuneGame from '@/components/FortuneGame';
+import { MotionProvider } from '@/components/motion';
 
 export const metadata = {
   title: 'Jesna Elizabeth Jolly — UI/UX Designer & Creative Technologist',
@@ -20,6 +21,7 @@ export const metadata = {
 
 export default function Home() {
   return (
+    <MotionProvider>
     <main className="min-h-screen bg-neutral-950 text-white selection:bg-white selection:text-black">
       <Navbar />
       <Hero />
@@ -34,5 +36,6 @@ export default function Home() {
       <Footer />
       <FortuneGame />
     </main>
+    </MotionProvider>
   );
 }

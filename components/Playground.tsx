@@ -6,28 +6,26 @@ import { PLAYGROUND_ITEMS, PlaygroundItem } from '@/data/projects';
 import { GITHUB_LINK } from '@/data/social';
 import { ArrowUpRight, Sparkles, Terminal } from 'lucide-react';
 import Magnetic from './Magnetic';
+import { Reveal, SectionHeading, Spotlight } from './motion';
 
 export default function Playground() {
   return (
     <section id="playground" className="w-full py-32 px-6 md:px-12 bg-neutral-950 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 block mb-3">
-              // Experimental Motion & Code
-            </span>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white uppercase">
-              Playground
-            </h2>
-          </div>
-          <p className="max-w-md text-sm md:text-base text-neutral-400 font-light">
-            Small experiments, prototypes, spatial soundscapes, and interactive concepts built out of pure curiosity.
-          </p>
+          <SectionHeading eyebrow="// Experimental Motion & Code" lines={['Playground']} />
+          <Reveal delay={0.2} className="max-w-md">
+            <p className="text-sm md:text-base text-neutral-400 font-light">
+              Small experiments, prototypes, spatial soundscapes, and interactive concepts built out of pure curiosity.
+            </p>
+          </Reveal>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PLAYGROUND_ITEMS.map((item) => (
-            <PlaygroundCard key={item.id} item={item} />
+          {PLAYGROUND_ITEMS.map((item, idx) => (
+            <Reveal key={item.id} delay={(idx % 3) * 0.1}>
+              <PlaygroundCard item={item} />
+            </Reveal>
           ))}
         </div>
 
@@ -60,6 +58,8 @@ function PlaygroundCard({ item }: { item: PlaygroundItem }) {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
     setMousePos({ x: x * 0.15, y: y * 0.15 });
@@ -74,8 +74,9 @@ function PlaygroundCard({ item }: { item: PlaygroundItem }) {
         setMousePos({ x: 0, y: 0 });
       }}
       data-cursor={item.link ? 'VISIT ↗' : 'DRAG ↔'}
-      className="group relative rounded-2xl border border-white/10 bg-neutral-900/60 p-6 flex flex-col justify-between h-[340px] overflow-hidden hover:border-white/30 transition-all duration-300 shadow-xl"
+      className="group relative rounded-2xl border border-white/10 bg-neutral-900/60 p-6 flex flex-col justify-between h-[340px] overflow-hidden hover:border-white/30 hover:-translate-y-1 transition-all duration-300 shadow-xl"
     >
+      <Spotlight color={`${item.accentColor}2e`} />
       {/* Whole card links out when the experiment has a live URL */}
       {item.link && (
         <a

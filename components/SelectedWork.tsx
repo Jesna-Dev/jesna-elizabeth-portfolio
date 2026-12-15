@@ -9,6 +9,7 @@ import { SOCIAL_LINKS } from '@/data/social';
 import Magnetic from './Magnetic';
 import ZeroGravityWork from './ZeroGravityWork';
 import FloatingTeaser from './FloatingTeaser';
+import { Reveal, SectionHeading } from './motion';
 
 const BEHANCE_PROFILE =
   SOCIAL_LINKS.find((social) => social.id === 'behance')?.href ??
@@ -34,17 +35,12 @@ export default function SelectedWork() {
       {/* Section Header */}
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 block mb-3">
-              {'// Selected Work'}
-            </span>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white uppercase">
-              Selected Work
-            </h2>
-          </div>
-          <p className="max-w-md text-sm md:text-base text-neutral-400 font-light">
-            A collection of digital products, interfaces, and expressive web experiences designed to solve meaningful human problems.
-          </p>
+          <SectionHeading eyebrow="// Selected Work" lines={['Selected Work']} />
+          <Reveal delay={0.2} className="max-w-md">
+            <p className="text-sm md:text-base text-neutral-400 font-light">
+              A collection of digital products, interfaces, and expressive web experiences designed to solve meaningful human problems.
+            </p>
+          </Reveal>
         </div>
       </div>
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Reveal, SectionHeading, Spotlight, spotlightHandlers } from './motion';
 
 interface RoleContent {
   id: string;
@@ -57,16 +58,14 @@ export default function Introduction() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left Column: Role Selector Navigation (approx 30%) */}
         <div className="lg:col-span-4 space-y-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-[#A0A0A5] block mb-3">
-              // A little about how I work
-            </span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F5F5F5] uppercase">
-              Intro
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow="// A little about how I work"
+            lines={['Intro']}
+            className="text-4xl sm:text-5xl md:text-6xl"
+          />
 
           {/* Interactive Role Buttons */}
+          <Reveal delay={0.2}>
           <nav className="flex flex-col gap-3">
             {ROLES.map((role) => {
               const isActive = activeRole.id === role.id;
@@ -98,11 +97,16 @@ export default function Introduction() {
               );
             })}
           </nav>
+          </Reveal>
         </div>
 
         {/* Right Column: Dynamic Digital Note/Card Panel (approx 70%) */}
-        <div className="lg:col-span-8 relative">
-          <div className="relative bg-[#141417]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 md:p-14 overflow-hidden shadow-2xl min-h-[380px] sm:min-h-[420px] flex flex-col justify-between">
+        <Reveal delay={0.15} className="lg:col-span-8 relative">
+          <div
+            {...spotlightHandlers}
+            className="group relative bg-[#141417]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 md:p-14 overflow-hidden shadow-2xl min-h-[380px] sm:min-h-[420px] flex flex-col justify-between"
+          >
+            <Spotlight size={520} />
             {/* Subtle Grid Pattern Overlay */}
             <div className="absolute inset-0 subtle-noise opacity-30 pointer-events-none" />
 
@@ -136,13 +140,16 @@ export default function Introduction() {
                   </p>
 
                   <div className="flex flex-wrap gap-2 pt-4">
-                    {activeRole.tags.map((tag) => (
-                      <span
+                    {activeRole.tags.map((tag, i) => (
+                      <motion.span
                         key={tag}
-                        className="text-xs font-mono text-neutral-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: 0.15 + i * 0.06 }}
+                        className="text-xs font-mono text-neutral-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full hover:border-white/30 hover:text-white transition-colors"
                       >
                         {tag}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </motion.div>
@@ -158,7 +165,7 @@ export default function Introduction() {
               <span className="text-white/40">Jesna Elizabeth Jolly // 2026</span>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
