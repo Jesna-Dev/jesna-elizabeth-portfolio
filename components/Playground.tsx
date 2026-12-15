@@ -6,6 +6,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { PLAYGROUND_ITEMS, PlaygroundItem } from '@/data/projects';
 import { GITHUB_LINK } from '@/data/social';
 import { Reveal } from './motion';
+import PlaygroundArt from './PlaygroundArt';
 
 /**
  * Playground as a framed bento stage: tiles morph between a series of layouts,
@@ -177,20 +178,13 @@ function ItemTile({ item, big, wide }: { item: PlaygroundItem; big: boolean; wid
         : {})}
       className="group absolute inset-0 block bg-neutral-900"
     >
-      {/* Generated visual: layered accent glows on a dark panel */}
-      <div
-        aria-hidden
-        className="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-110"
-        style={{
-          background: `radial-gradient(60% 70% at 75% 20%, ${item.accentColor}cc, transparent 70%),
-                       radial-gradient(50% 60% at 15% 90%, ${item.accentColor}66, transparent 70%),
-                       linear-gradient(160deg, #1a1a1a, #0a0a0a)`,
-        }}
-      />
-      <div aria-hidden className="absolute inset-0 subtle-noise opacity-60" />
+      {/* Background suited to the project: screenshot, or a themed illustration */}
+      <PlaygroundArt item={item} />
+      {/* Fade so the title and details stay readable over any background */}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30" />
       <span
         aria-hidden
-        className="absolute -right-3 -bottom-8 font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] select-none"
+        className="absolute -right-3 -bottom-8 font-bold leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.12)] select-none"
         style={{ fontSize: big ? '16rem' : wide ? '9rem' : '7rem' }}
       >
         {item.number}

@@ -43,6 +43,8 @@ export interface PlaygroundItem {
   link?: string;
   /** Build status, shown in place of the card's call to action while unshipped. */
   status?: string;
+  /** Screenshot used as the tile background. Without one, a themed illustration is drawn. */
+  image?: string;
 }
 
 export interface WebProject {
@@ -409,7 +411,8 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
     description: 'Agribusiness site for a sustainable farming enterprise — products, agronomy services, and farmer impact.',
     interactionType: 'follow',
     accentColor: '#16a34a',
-    link: 'https://anamtha-agri.vercel.app/home'
+    link: 'https://anamtha-agri.vercel.app/home',
+    image: '/anamtha-agri.png'
   },
   {
     id: 'sentiment-chat',
