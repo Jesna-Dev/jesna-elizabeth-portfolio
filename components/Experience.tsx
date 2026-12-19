@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, Calendar, Download } from 'lucide-react';
 import Magnetic from './Magnetic';
 import { Reveal, SectionHeading, Spotlight, spotlightHandlers } from './motion';
@@ -53,11 +53,6 @@ const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export default function Experience() {
-  // The timeline line fills in as the list scrolls past.
-  const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 60%'] });
-  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
   return (
     <section id="experience" className="w-full py-32 px-6 md:px-12 bg-neutral-950 border-t border-white/10">
       <div className="max-w-7xl mx-auto space-y-16">
@@ -83,15 +78,7 @@ export default function Experience() {
         </div>
 
         {/* Experience List */}
-        <div ref={listRef} className="relative space-y-6 pl-6 md:pl-10">
-          {/* Timeline track and its scroll-driven fill */}
-          <div aria-hidden className="absolute left-0 top-2 bottom-2 w-px bg-white/10">
-            <motion.div
-              style={{ scaleY: lineScale }}
-              className="absolute inset-0 origin-top bg-gradient-to-b from-[#F12020] via-[#FF5C5C] to-white/40"
-            />
-          </div>
-
+        <div className="space-y-6">
           {EXPERIENCES.map((exp, idx) => (
             <motion.div
               key={`${exp.company}-${exp.period}`}
@@ -102,12 +89,6 @@ export default function Experience() {
               {...spotlightHandlers}
               className="group p-8 rounded-2xl bg-neutral-900/40 border border-white/10 hover:border-white/30 hover:bg-neutral-900/70 transition-all duration-300 relative"
             >
-              {/* Timeline node */}
-              <span
-                aria-hidden
-                className="absolute top-9 -left-6 md:-left-10 -translate-x-1/2 w-3 h-3 rounded-full border-2 border-neutral-950 bg-neutral-600 group-hover:bg-[#F12020] group-hover:scale-125 transition-all duration-300"
-                style={exp.isCurrent ? { backgroundColor: '#F12020', boxShadow: '0 0 0 4px rgba(241,32,32,0.2)' } : undefined}
-              />
               <div className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden">
                 <Spotlight />
               </div>

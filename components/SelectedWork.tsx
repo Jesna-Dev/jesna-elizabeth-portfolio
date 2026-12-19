@@ -25,7 +25,24 @@ export default function SelectedWork() {
   return (
     <section id="work" className="w-full py-20 md:py-24 bg-neutral-950 overflow-hidden">
       {/* Headline in a 3D globe of project images */}
-      <WorkCloud projects={PROJECTS} linkFor={projectLink}>
+      <WorkCloud
+        projects={PROJECTS}
+        linkFor={projectLink}
+        action={
+          <Magnetic>
+            <a
+              href={BEHANCE_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="VIEW BEHANCE ↗"
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 rounded-full border border-white/25 bg-neutral-950 text-white font-semibold text-sm hover:bg-white hover:text-black transition-colors group"
+            >
+              <span>View on Behance</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </Magnetic>
+        }
+      >
         <SectionHeading
           eyebrow="// Selected Work"
           lines={['Selected', 'Work']}
@@ -38,24 +55,18 @@ export default function SelectedWork() {
         </Reveal>
       </WorkCloud>
 
-      {/* Full Archive Link */}
-      <div className="mt-8 px-6 flex flex-col items-center gap-4 text-center">
-        <p className="text-sm text-neutral-400 font-light max-w-md">
-          More case studies, explorations, and visual work live on Behance.
-        </p>
-        <Magnetic>
-          <a
-            href={BEHANCE_PROFILE}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="VIEW BEHANCE ↗"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 bg-white/5 text-white font-semibold text-sm hover:bg-white hover:text-black transition-colors group"
-          >
-            <span>View Full Portfolio on Behance</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </Magnetic>
-      </div>
+      <p className="mt-8 px-6 mx-auto max-w-md text-center text-sm text-neutral-400 font-light">
+        More case studies, explorations, and visual work live on{' '}
+        <a
+          href={BEHANCE_PROFILE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+        >
+          Behance
+        </a>
+        .
+      </p>
     </section>
   );
 }

@@ -33,16 +33,7 @@ export default function Process() {
           <SectionHeading eyebrow="// Methodology" lines={['Design Process']} />
         </div>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Line that draws across the three steps */}
-          <motion.div
-            aria-hidden
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, delay: 0.3, ease: EASE_OUT }}
-            className="hidden md:block absolute left-8 right-8 top-[3.25rem] h-px origin-left bg-gradient-to-r from-[#F12020] via-white/30 to-transparent"
-          />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {STEPS.map((step, idx) => (
             <motion.div
               key={step.number}
