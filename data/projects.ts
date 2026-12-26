@@ -392,8 +392,28 @@ export const FEATURED_PROJECTS: Project[] = [
 
 export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   {
-    id: 'leaders-of-change',
+    id: 'tilya-honey',
     number: '01',
+    title: 'Tilya Honey',
+    category: 'Web Build',
+    description: 'Web project built with Next.js and TypeScript. Source code on GitHub.',
+    interactionType: 'follow',
+    accentColor: '#d97706',
+    link: 'https://github.com/Jesna-Dev/Tilya-Honey'
+  },
+  {
+    id: 'codly',
+    number: '02',
+    title: 'Codly',
+    category: 'Live Web Experience',
+    description: 'Landing page for Codly, a creative sandbox workspace for turning ideas into production-ready apps. Built with Next.js, TypeScript and Tailwind CSS.',
+    interactionType: 'shift',
+    accentColor: '#6366f1',
+    link: 'https://codly-three.vercel.app/'
+  },
+  {
+    id: 'leaders-of-change',
+    number: '03',
     title: 'Leaders of Change',
     category: 'Live Web Experience',
     description: 'Initiative site for the UAE leadership platform — I coded the mobile design solo.',
@@ -402,8 +422,28 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
     link: 'https://www.leadersofchange.ae/'
   },
   {
+    id: 'awabakal',
+    number: '04',
+    title: 'Awabakal',
+    category: 'Web Build',
+    description: 'Web project built with TypeScript. Source code on GitHub.',
+    interactionType: 'tilt',
+    accentColor: '#b45309',
+    link: 'https://github.com/Jesna-Dev/Awabakal-'
+  },
+  {
+    id: 'fegno',
+    number: '05',
+    title: 'Fegno Technologies',
+    category: 'Live Web Experience',
+    description: 'Company website for Fegno Technologies — I design UI and update service page content, images and icons through its admin CMS.',
+    interactionType: 'color',
+    accentColor: '#2563eb',
+    link: 'https://fegno.com/'
+  },
+  {
     id: 'sentiment-chat',
-    number: '02',
+    number: '06',
     title: 'Sentiment Chat',
     category: 'Live Web Experience',
     description: 'Account-based messaging app that reads the emotional tone of a conversation as it happens.',
@@ -413,7 +453,7 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   },
   {
     id: 'msc-vessel-analytics',
-    number: '03',
+    number: '07',
     title: 'MSC',
     category: 'Case Study · Maritime Data',
     description: 'Role: Frontend Developer at Navalt. Built responsive dashboards and charts that turn voyage and fuel data into clear fleet performance views. Tools: HTML, CSS, JavaScript, React.',
@@ -422,7 +462,7 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   },
   {
     id: 'aramco',
-    number: '04',
+    number: '08',
     title: 'Aramco',
     category: 'Case Study · Maritime Data',
     description: 'Role: Frontend Developer at Navalt. Developed reusable UI components and data visualisations for monitoring vessel efficiency and operational health. Tools: HTML, CSS, JavaScript, React.',
@@ -431,7 +471,7 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   },
   {
     id: 'milaha',
-    number: '05',
+    number: '09',
     title: 'Milaha',
     category: 'Case Study · Maritime Data',
     description: 'Role: Frontend Developer at Navalt. Designed user flows and built screens that bring complex fleet data into one readable view. Tools: HTML, CSS, JavaScript, React.',
@@ -439,18 +479,8 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
     accentColor: '#0e7490'
   },
   {
-    id: 'tilya-honey',
-    number: '06',
-    title: 'Tilya Honey',
-    category: 'Web Build',
-    description: 'Web project built with Next.js and TypeScript. Source code on GitHub.',
-    interactionType: 'follow',
-    accentColor: '#d97706',
-    link: 'https://github.com/Jesna-Dev/Tilya-Honey'
-  },
-  {
     id: 'feg-fun-day',
-    number: '07',
+    number: '10',
     title: 'Feg Fun Day',
     category: 'Web Build',
     description: 'Web project with source code on GitHub.',
@@ -459,18 +489,8 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
     link: 'https://github.com/Jesna-Dev/Feg-Fun-Day'
   },
   {
-    id: 'codly',
-    number: '08',
-    title: 'Codly',
-    category: 'Live Web Experience',
-    description: 'Landing page for Codly, a creative sandbox workspace for turning ideas into production-ready apps. Built with Next.js, TypeScript and Tailwind CSS.',
-    interactionType: 'shift',
-    accentColor: '#6366f1',
-    link: 'https://codly-three.vercel.app/'
-  },
-  {
     id: 'chandana-ayurveda',
-    number: '09',
+    number: '11',
     title: 'Chandana Ayurveda',
     category: 'Web Build',
     description: 'Web project with source code on GitHub.',
@@ -480,7 +500,7 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   },
   {
     id: 'workora',
-    number: '10',
+    number: '12',
     title: 'Workora',
     category: 'Service Marketplace',
     description: 'Marketplace connecting customers with skilled workers — booking, matching, and trust built into the flow.',
