@@ -185,7 +185,9 @@ function PlaygroundCard({ item }: { item: PlaygroundItem }) {
           </span>
         ) : (
           <span className="text-white group-hover:text-[#F12020] transition-colors">
-            {item.link ? 'Visit Site ↗' : 'View Demo ↗'}
+            {item.link
+              ? item.link.includes('github.com') ? 'View Code ↗' : 'Visit Site ↗'
+              : 'Case Study'}
           </span>
         )}
       </div>

@@ -402,18 +402,8 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
     link: 'https://www.leadersofchange.ae/'
   },
   {
-    id: 'anamth-agri',
-    number: '02',
-    title: 'Anamth Agri',
-    category: 'Live Web Experience',
-    description: 'Agribusiness site for a sustainable farming enterprise — products, agronomy services, and farmer impact.',
-    interactionType: 'follow',
-    accentColor: '#16a34a',
-    link: 'https://anamtha-agri.vercel.app/home'
-  },
-  {
     id: 'sentiment-chat',
-    number: '03',
+    number: '02',
     title: 'Sentiment Chat',
     category: 'Live Web Experience',
     description: 'Account-based messaging app that reads the emotional tone of a conversation as it happens.',
@@ -423,37 +413,74 @@ export const PLAYGROUND_ITEMS: PlaygroundItem[] = [
   },
   {
     id: 'msc-vessel-analytics',
-    number: '04',
-    title: 'Vessel Performance Analytics',
-    category: 'Maritime Data Platform',
-    description: 'Fleet performance analytics web application for MSC — voyage efficiency, fuel burn, and vessel health at a glance.',
+    number: '03',
+    title: 'MSC',
+    category: 'Case Study · Maritime Data',
+    description: 'Role: Frontend Developer at Navalt. Built responsive dashboards and charts that turn voyage and fuel data into clear fleet performance views. Tools: HTML, CSS, JavaScript, React.',
     interactionType: 'shift',
-    accentColor: '#0b3f8c',
-    link: 'https://www.msc.com/'
+    accentColor: '#0b3f8c'
   },
   {
     id: 'aramco',
-    number: '05',
+    number: '04',
     title: 'Aramco',
-    category: 'Maritime Data Platform',
-    description: 'Vessel performance analytics web application delivered for Aramco — fleet efficiency and operational health across marine operations.',
+    category: 'Case Study · Maritime Data',
+    description: 'Role: Frontend Developer at Navalt. Developed reusable UI components and data visualisations for monitoring vessel efficiency and operational health. Tools: HTML, CSS, JavaScript, React.',
     interactionType: 'zoom',
-    accentColor: '#00843d',
-    link: 'https://india.aramco.com/en'
+    accentColor: '#00843d'
   },
   {
     id: 'milaha',
-    number: '06',
+    number: '05',
     title: 'Milaha',
-    category: 'Maritime Data Platform',
-    description: 'Vessel performance analytics web application delivered for Milaha — shipping, offshore, and marine logistics fleets in one view.',
+    category: 'Case Study · Maritime Data',
+    description: 'Role: Frontend Developer at Navalt. Designed user flows and built screens that bring complex fleet data into one readable view. Tools: HTML, CSS, JavaScript, React.',
     interactionType: 'tilt',
-    accentColor: '#0e7490',
-    link: 'https://www.milaha.com/en'
+    accentColor: '#0e7490'
+  },
+  {
+    id: 'tilya-honey',
+    number: '06',
+    title: 'Tilya Honey',
+    category: 'Web Build',
+    description: 'Web project built with Next.js and TypeScript. Source code on GitHub.',
+    interactionType: 'follow',
+    accentColor: '#d97706',
+    link: 'https://github.com/Jesna-Dev/Tilya-Honey'
+  },
+  {
+    id: 'feg-fun-day',
+    number: '07',
+    title: 'Feg Fun Day',
+    category: 'Web Build',
+    description: 'Web project with source code on GitHub.',
+    interactionType: 'rotate',
+    accentColor: '#ec4899',
+    link: 'https://github.com/Jesna-Dev/Feg-Fun-Day'
+  },
+  {
+    id: 'codly',
+    number: '08',
+    title: 'Codly',
+    category: 'Live Web Experience',
+    description: 'Landing page for Codly, a creative sandbox workspace for turning ideas into production-ready apps. Built with Next.js, TypeScript and Tailwind CSS.',
+    interactionType: 'shift',
+    accentColor: '#6366f1',
+    link: 'https://codly-three.vercel.app/'
+  },
+  {
+    id: 'chandana-ayurveda',
+    number: '09',
+    title: 'Chandana Ayurveda',
+    category: 'Web Build',
+    description: 'Web project with source code on GitHub.',
+    interactionType: 'zoom',
+    accentColor: '#65a30d',
+    link: 'https://github.com/Jesna-Dev/Chandana-Ayurveda'
   },
   {
     id: 'workora',
-    number: '07',
+    number: '10',
     title: 'Workora',
     category: 'Service Marketplace',
     description: 'Marketplace connecting customers with skilled workers — booking, matching, and trust built into the flow.',
